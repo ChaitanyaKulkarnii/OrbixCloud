@@ -333,8 +333,101 @@
     .cta-progress-v,
     .cta-progress-h,
     .cta-aurora-glow,
-    .cta-headline-shimmer {
-      animation: none;
+    .cta-headline-shimmer,
+    .mc-float-slow,
+    .mc-float-medium,
+    .mc-particle-drift,
+    .mc-fog-drift,
+    .mc-parallax-slow {
+      animation: none !important;
     }
+
+    .mc-flip-inner {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Minecraft Universe 3D Flip & Subtle Ambient Motion */
+  .mc-perspective {
+    perspective: 1200px;
+  }
+
+  .mc-flip-inner {
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .mc-flip-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .mc-flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .mc-flip-back {
+    transform: rotateY(180deg);
+  }
+
+  @keyframes mc-float-y {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0) rotate(4deg);
+    }
+  }
+
+  @keyframes mc-particle-rise {
+    0%, 100% {
+      opacity: 0.2;
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      opacity: 0.65;
+      transform: translate3d(6px, -18px, 0);
+    }
+  }
+
+  @keyframes mc-fog-shift {
+    0% {
+      opacity: 0.55;
+      transform: translate3d(-1.5%, 0, 0) scale(1);
+    }
+    100% {
+      opacity: 0.85;
+      transform: translate3d(1.5%, -1%, 0) scale(1.04);
+    }
+  }
+
+  @keyframes mc-parallax-y {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  .mc-float-slow {
+    animation: mc-float-y 9s ease-in-out infinite;
+  }
+
+  .mc-float-medium {
+    animation: mc-float-y 6.5s ease-in-out infinite;
+  }
+
+  .mc-particle-drift {
+    animation: mc-particle-rise 7s ease-in-out infinite;
+  }
+
+  .mc-fog-drift {
+    animation: mc-fog-shift 16s ease-in-out infinite alternate;
+  }
+
+  .mc-parallax-slow {
+    animation: mc-parallax-y 14s ease-in-out infinite;
   }
 }

@@ -26,7 +26,7 @@ export function PlanCard({ plan }: { plan: PlanCardData }) {
   const { format } = useCurrency();
   return (
     <div
-      className={`group relative flex flex-col rounded-none p-5 sm:p-5.5 transition-all duration-300 hover:-translate-y-1 overflow-hidden font-ibm-plex ${
+      className={`group relative flex h-full flex-col rounded-none p-5 sm:p-5.5 transition-all duration-300 hover:-translate-y-1 overflow-hidden font-ibm-plex ${
         plan.popular
           ? "border border-[#3B82F6]/70 bg-[#090d16] shadow-[0_0_35px_-5px_rgba(59,130,246,0.3)]"
           : "border border-transparent bg-[#080c14] hover:shadow-[0_16px_40px_-15px_rgba(0,0,0,0.85)]"
@@ -75,7 +75,7 @@ export function PlanCard({ plan }: { plan: PlanCardData }) {
       )}
 
       {/* Header */}
-      <div className="relative z-10 mb-4 flex items-center gap-3">
+      <div className="relative z-10 mb-5 flex items-center gap-3">
         {plan.image ? (
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-white/10 bg-white/[0.03] p-1 shadow-inner backdrop-blur-md transition-colors duration-300 group-hover:border-white/20">
             <img
@@ -96,32 +96,21 @@ export function PlanCard({ plan }: { plan: PlanCardData }) {
         </div>
       </div>
 
-      {/* Price */}
-      <div className="relative z-10 mb-4 flex items-baseline gap-1.5">
-        <span className="text-3xl font-extrabold tracking-tight text-[#60A5FA] drop-shadow-[0_2px_8px_rgba(96,165,250,0.35)]">
-          {format(plan.price)}
-        </span>
-        <span className="text-xs font-medium text-zinc-400">/month</span>
-      </div>
-
-      {/* Specs Grid with Clean Rectangular Micro-Panels */}
-      <div className="relative z-10 mb-4 grid grid-cols-2 gap-2">
+      {/* Specifications (Vertical List) */}
+      <div className="relative z-10 space-y-2.5 px-0.5">
         {plan.specs.map((s) => (
-          <div
-            key={s.label}
-            className="flex items-start gap-2 rounded-none border border-white/[0.07] bg-black/40 px-2.5 py-2 backdrop-blur-sm transition duration-200 hover:border-white/20 hover:bg-white/[0.04]"
-          >
-            <s.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#60A5FA]" />
-            <span className="font-medium leading-snug text-foreground/90 text-xs sm:text-[13px]">{s.value}</span>
+          <div key={s.label} className="flex items-center gap-2.5 text-xs sm:text-sm text-foreground/90">
+            <s.icon className="h-4 w-4 shrink-0 text-[#60A5FA]" />
+            <span className="font-medium leading-snug">{s.value}</span>
           </div>
         ))}
       </div>
 
       {/* Hairline Divider */}
-      <div className="relative z-10 my-3 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="relative z-10 my-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       {/* Features List */}
-      <div className="relative z-10 mb-5 space-y-2.5 px-0.5">
+      <div className="relative z-10 mb-6 space-y-2.5 px-0.5">
         {plan.features.map((f) => (
           <div key={f} className="flex items-center gap-2.5 text-xs sm:text-sm text-foreground/90">
             <Check className="h-4 w-4 shrink-0 text-[#60A5FA]" strokeWidth={2.5} />
@@ -130,8 +119,21 @@ export function PlanCard({ plan }: { plan: PlanCardData }) {
         ))}
       </div>
 
-      {/* Clicky 3D Tactile Rectangle CTA Button */}
-      <div className="relative z-10 mt-auto pt-1">
+      {/* Bottom Pricing & CTA */}
+      <div className="relative z-10 mt-auto pt-2">
+        <div className="mb-4">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+            Starting at
+          </p>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-3xl font-extrabold tracking-tight text-[#60A5FA] drop-shadow-[0_2px_8px_rgba(96,165,250,0.35)]">
+              {format(plan.price)}
+            </span>
+            <span className="text-xs font-medium text-zinc-400">/month</span>
+          </div>
+        </div>
+
+        {/* Clicky 3D Tactile Rectangle CTA Button */}
         <a
           href={plan.orderLink || "https://discord.gg/YH3xabRKRk"}
           target="_blank"
